@@ -44,12 +44,13 @@ self.addEventListener('install', event => {
 });
 
 // ─── ACTIVATE ─────────────────────────────────────────────────
+// 同じドメイン(github.io)の別アプリもキャッシュを共有しているため、消すのは「aroha-」で始まる自分の古いものだけ
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames
-          .filter(name => name !== CACHE_NAME && name !== FONT_CACHE)
+          .filter(name => name.startsWith('aroha-') && name !== CACHE_NAME && name !== FONT_CACHE)
           .map(name => {
             console.log('[SW] Deleting old cache:', name);
             return caches.delete(name);
